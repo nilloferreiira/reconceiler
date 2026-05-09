@@ -21,10 +21,26 @@ packages = ["src/reconciler"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+
+[tool.coverage.run]
+source = ["src/reconciler/core"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
+files = ["src/reconciler/core"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+strict = false
+ignore_errors = true
 
 [tool.ruff]
 target-version = "py312"
@@ -32,7 +48,15 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "TID"]
-ignore = []
+ignore = ["SIM108"]
 
 [tool.ruff.format]
 quote-style = "double"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.0.0",
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.12",
+]
