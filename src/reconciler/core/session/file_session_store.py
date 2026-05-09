@@ -118,3 +118,11 @@ class FileSessionStore:
             raise StaleSessionError(
                 "Source files have changed. Run 'reconciler load <file>' again."
             )
+
+    def check_stale(self) -> None:
+        if not self.exists():
+            raise SessionNotFoundError("No session found. Run 'reconciler load <file>' first.")
+        session = json.loads(self._session_file.read_text(encoding="utf-8"))
+        source_paths = [Path(p) for p in session.get("source_paths", [])]
+        current_hashes = {p: compute_file_hash(p) for p in source_paths if p.exists()}
+        self.raise_if_stale(current_hashes)
