@@ -1,0 +1,15 @@
+from __future__ import annotations
+
+import typer
+
+from reconciler.cli.commands.load import load
+
+app = typer.Typer(name="reconciler", no_args_is_help=True)
+
+
+@app.callback()
+def _root() -> None:
+    """Reconcile, validate, and correct data in XLSX spreadsheets."""
+
+
+app.command("load")(load)

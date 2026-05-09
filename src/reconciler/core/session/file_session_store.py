@@ -12,6 +12,7 @@ import pyarrow.parquet as pq
 from reconciler.core.domain.entities import Cell, Sheet, Workbook
 from reconciler.core.domain.value_objects import CellPosition, FileHash
 from reconciler.core.session.exceptions import SessionNotFoundError, StaleSessionError
+from reconciler.core.session.hashing import compute_file_hash
 
 _SESSION_DIR = ".reconciler"
 _SESSION_FILE = "session.json"
@@ -38,11 +39,13 @@ class FileSessionStore:
             rel_parquet = self._save_sheet(sheet)
             sheet_entries.append({"name": sheet.name, "parquet_file": rel_parquet})
 
+        source_hashes = {str(p): compute_file_hash(p).value for p in source_paths if p.exists()}
+
         session: dict[str, Any] = {
             "version": _VERSION,
             "created_at": datetime.now(tz=UTC).isoformat(),
             "source_paths": [str(p) for p in source_paths],
-            "source_hashes": {},
+            "source_hashes": source_hashes,
             "sheets": sheet_entries,
         }
         self._session_file.write_text(json.dumps(session, indent=2), encoding="utf-8")
