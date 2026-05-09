@@ -30,6 +30,21 @@ uv run reconciler autofix                # Aplica correções automáticas
 uv run reconciler export <saida.xlsx>    # Exporta resultado
 ```
 
+### Docker (ambiente preferido)
+
+```bash
+# Build da imagem
+docker compose build
+
+# Shell interativo dentro do container
+docker compose run --rm app bash
+
+# Executar comandos direto
+docker compose run --rm app uv run reconciler --help
+```
+
+> O volume `.:/app` é montado automaticamente — edições no host refletem no container em tempo real.
+
 ### Desenvolvimento
 
 ```bash

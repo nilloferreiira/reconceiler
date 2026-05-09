@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      context: .
+      target: runtime
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      - UV_PROJECT_ENVIRONMENT=/app/.venv
+    stdin_open: true
+    tty: true
+    command: bash

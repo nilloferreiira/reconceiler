@@ -1,0 +1,17 @@
+.git/
+.venv/
+.vscode/
+.idea/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.reconciler/
+.worktrees/
+__pycache__/
+*.pyc
+*.pyo
+htmlcov/
+.coverage
+dist/
+build/
+*.egg-info/
