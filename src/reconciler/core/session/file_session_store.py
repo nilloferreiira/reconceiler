@@ -11,7 +11,7 @@ import pyarrow.parquet as pq
 
 from reconciler.core.domain.entities import Cell, Sheet, Workbook
 from reconciler.core.domain.value_objects import CellPosition, FileHash
-from reconciler.core.session.exceptions import SessionNotFoundError
+from reconciler.core.session.exceptions import SessionNotFoundError, StaleSessionError
 
 _SESSION_DIR = ".reconciler"
 _SESSION_FILE = "session.json"
@@ -92,5 +92,26 @@ class FileSessionStore:
         if self._session_dir.exists():
             shutil.rmtree(self._session_dir)
 
+    def record_hashes(self, hashes: dict[Path, FileHash]) -> None:
+        if not self.exists():
+            raise SessionNotFoundError("No session to update hashes for.")
+        session = json.loads(self._session_file.read_text(encoding="utf-8"))
+        session["source_hashes"] = {str(p): h.value for p, h in hashes.items()}
+        self._session_file.write_text(json.dumps(session, indent=2), encoding="utf-8")
+
     def is_stale(self, current_hashes: dict[Path, FileHash]) -> bool:
+        if not self.exists():
+            raise SessionNotFoundError("No session found. Run 'reconciler load <file>' first.")
+        session = json.loads(self._session_file.read_text(encoding="utf-8"))
+        saved: dict[str, str] = session.get("source_hashes", {})
+        for path, file_hash in saved.items():
+            incoming = current_hashes.get(Path(path))
+            if incoming is None or incoming.value != file_hash:
+                return True
         return False
+
+    def raise_if_stale(self, current_hashes: dict[Path, FileHash]) -> None:
+        if self.is_stale(current_hashes):
+            raise StaleSessionError(
+                "Source files have changed. Run 'reconciler load <file>' again."
+            )
