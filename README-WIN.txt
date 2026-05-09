@@ -96,8 +96,8 @@ startup may take several seconds. This is normal.
 
 PyInstaller bundles the Python runtime and all dependencies into
 the single .exe. On first launch Windows extracts those files to
-a temporary directory. Subsequent launches reuse the cached files
-and start much faster.
+a temporary directory. Subsequent launches may reuse the cached files if the temp folder
+still exists, and will start faster.
 
 If you move or delete the temp folder (%TEMP%\_MEI*), the slow
 extraction happens again on the next launch.
