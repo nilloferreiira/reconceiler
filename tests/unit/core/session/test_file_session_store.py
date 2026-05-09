@@ -171,3 +171,20 @@ class TestDoesNotPolluteCwd:
         store = _make_store(tmp_path)
         store.save(_make_workbook(), source_paths=[])
         assert not Path(".reconciler").exists()
+
+
+class TestGetSourcePaths:
+    def test_returns_source_paths(self, tmp_path: Path) -> None:
+        store = _make_store(tmp_path)
+        store.save(_make_workbook(), source_paths=[tmp_path / "file.xlsx"])
+        paths = store.get_source_paths()
+        assert paths == [tmp_path / "file.xlsx"]
+
+    def test_raises_when_no_session(self, tmp_path: Path) -> None:
+        import pytest
+
+        from reconciler.core.session.exceptions import SessionNotFoundError
+
+        store = _make_store(tmp_path)
+        with pytest.raises(SessionNotFoundError):
+            store.get_source_paths()

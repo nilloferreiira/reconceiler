@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import typer
 
+from reconciler.cli.commands.autofix import autofix
 from reconciler.cli.commands.load import load
 from reconciler.cli.commands.validate import validate
 
@@ -15,3 +16,4 @@ def _root() -> None:
 
 app.command("load")(load)
 app.command("validate")(validate)
+app.command("autofix")(autofix)

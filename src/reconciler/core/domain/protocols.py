@@ -42,6 +42,8 @@ class SessionStore(Protocol):
 
     def check_stale(self) -> None: ...
 
+    def get_source_paths(self) -> list[Path]: ...
+
 
 @runtime_checkable
 class TableParser(Protocol):

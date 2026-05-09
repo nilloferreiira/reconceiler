@@ -126,3 +126,9 @@ class FileSessionStore:
         source_paths = [Path(p) for p in session.get("source_paths", [])]
         current_hashes = {p: compute_file_hash(p) for p in source_paths if p.exists()}
         self.raise_if_stale(current_hashes)
+
+    def get_source_paths(self) -> list[Path]:
+        if not self.exists():
+            raise SessionNotFoundError("No session found. Run 'reconciler load <file>' first.")
+        session = json.loads(self._session_file.read_text(encoding="utf-8"))
+        return [Path(p) for p in session.get("source_paths", [])]
