@@ -17,6 +17,8 @@ class IssueType(IntEnum):
     DUPLICATE = auto()
     TEXT_INCONSISTENCY = auto()
     SIMILARITY = auto()
+    EXTRA_WHITESPACE = auto()
+    INCONSISTENT_CAPITALIZATION = auto()
 
 
 @dataclass(frozen=True)
