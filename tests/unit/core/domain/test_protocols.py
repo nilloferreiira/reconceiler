@@ -49,6 +49,9 @@ class _StubSessionStore:
     def check_stale(self) -> None:
         raise NotImplementedError
 
+    def get_source_paths(self) -> list[Path]:
+        raise NotImplementedError
+
 
 class _StubTableParser:
     def parse(self, sheet: Sheet) -> list[Table]:
