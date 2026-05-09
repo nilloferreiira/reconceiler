@@ -11,9 +11,22 @@ Persistir e recuperar o estado da sessão do Reconciler em `.reconciler/` no dir
 - Orquestração de quando usar sessão → `core/application/`.
 - Renderização de erros de sessão → `cli/`.
 
+## Formato do session.json
+```json
+{
+  "version": "0.1.0",
+  "created_at": "<ISO8601 UTC>",
+  "source_paths": ["<abs path to xlsx>"],
+  "source_hashes": {"<path>": "<sha256 hex>"},
+  "sheets": [{"name": "<sheet name>", "parquet_file": "data/<name>.parquet"}]
+}
+```
+Células armazenadas como parquet com colunas `row: int32`, `col: int32`, `value_json: string` (valor codificado em JSON para preservar tipo).
+
 ## API pública
 - `FileSessionStore` (implementa `SessionStore`)
-- `compute_file_hash(path: Path) -> FileHash`
+- `SessionNotFoundError` — levantado quando `.reconciler/session.json` não existe
+- `compute_file_hash(path: Path) -> FileHash` (PR 8)
 
 ## Padrões
 - Estrutura no disco: `.reconciler/session.json` + `.reconciler/data/<table_id>.parquet`.
