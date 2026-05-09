@@ -17,7 +17,7 @@ Definir as entidades, value objects, erros e protocolos que formam a linguagem u
 - `entities.py`: `Workbook`, `Sheet`, `Table`, `Column`, `Cell`
 - `value_objects.py`: `TableId`, `ColumnId`, `CellPosition`, `FileHash`
 - `issues.py`: `Issue`, `IssueSeverity`, `IssueType`
-- `protocols.py`: `WorkbookReader`, `WorkbookWriter`, `SessionStore`, `TableParser`, `Validator`, `AutoFixer` (PR 6)
+- `protocols.py`: `WorkbookReader`, `WorkbookWriter`, `SessionStore`, `TableParser`, `Validator`, `AutoFixer`, `FixChange`
 
 ## Padrões
 - Zero dependências externas — apenas stdlib e `typing`.
