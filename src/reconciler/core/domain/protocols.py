@@ -40,6 +40,8 @@ class SessionStore(Protocol):
 
     def is_stale(self, current_hashes: dict[Path, FileHash]) -> bool: ...
 
+    def check_stale(self) -> None: ...
+
 
 @runtime_checkable
 class TableParser(Protocol):

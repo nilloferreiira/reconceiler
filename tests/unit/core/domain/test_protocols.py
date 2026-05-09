@@ -46,6 +46,9 @@ class _StubSessionStore:
     def is_stale(self, current_hashes: dict[Path, FileHash]) -> bool:
         raise NotImplementedError
 
+    def check_stale(self) -> None:
+        raise NotImplementedError
+
 
 class _StubTableParser:
     def parse(self, sheet: Sheet) -> list[Table]:

@@ -3,6 +3,7 @@ from __future__ import annotations
 import typer
 
 from reconciler.cli.commands.load import load
+from reconciler.cli.commands.validate import validate
 
 app = typer.Typer(name="reconciler", no_args_is_help=True)
 
@@ -13,3 +14,4 @@ def _root() -> None:
 
 
 app.command("load")(load)
+app.command("validate")(validate)
