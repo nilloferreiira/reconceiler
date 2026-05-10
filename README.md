@@ -45,6 +45,16 @@ docker compose run --rm app uv run reconciler --help
 
 > O volume `.:/app` é montado automaticamente — edições no host refletem no container em tempo real.
 
+## Windows
+
+Download the latest `reconciler-win64.zip` from the
+[GitHub Releases page](https://github.com/nilloferreiira/reconceiler/releases).
+
+Extract the zip, open a terminal in the extracted folder, and run
+`reconciler.exe --help` to get started. Full step-by-step instructions
+(including PATH setup and a first-launch latency note) are in `README-WIN.txt`
+inside the zip.
+
 ### Desenvolvimento
 
 ```bash
