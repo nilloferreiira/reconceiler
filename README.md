@@ -1,49 +1,50 @@
 # Reconciler
 
-CLI tool to reconcile, validate, and correct data in XLSX spreadsheets.
+CLI tool to validate and fix data in XLSX spreadsheets. Detects empty cells, duplicates, text inconsistencies, and similar values — then applies automatic corrections.
 
-## Como rodar
+## How it works
 
-### Pré-requisitos
+1. **Load** a spreadsheet into a local session
+2. **Validate** to find issues
+3. **Autofix** to apply corrections automatically
+4. **Export** the cleaned file
 
-- Python 3.12+
-- [`uv`](https://docs.astral.sh/uv/) (gerenciador de pacotes)
+Session data is stored in `.reconciler/` in the directory where you run the commands.
 
-### Setup local
+## Setup
+
+Requires Python 3.12+ and [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
 ```
 
-### Executar a CLI
+## Usage
 
 ```bash
-uv run reconciler --help
+# Load a spreadsheet
+uv run reconciler load data.xlsx
+
+# See what's wrong
+uv run reconciler validate
+
+# Fix issues automatically
+uv run reconciler autofix
+
+# Export the result
+uv run reconciler export cleaned.xlsx
+
+# Other commands
+uv run reconciler status       # Check session freshness
+uv run reconciler clear        # Remove session data
 ```
 
-### Comandos disponíveis
+## Docker
 
 ```bash
-uv run reconciler load <arquivo.xlsx>    # Carrega planilha e inicia sessão
-uv run reconciler validate               # Valida os dados carregados
-uv run reconciler autofix                # Aplica correções automáticas
-uv run reconciler export <saida.xlsx>    # Exporta resultado
-```
-
-### Docker (ambiente preferido)
-
-```bash
-# Build da imagem
-docker compose build
-
-# Shell interativo dentro do container
 docker compose run --rm app bash
-
-# Executar comandos direto
-docker compose run --rm app uv run reconciler --help
+# then run commands normally inside the container
 ```
-
-> O volume `.:/app` é montado automaticamente — edições no host refletem no container em tempo real.
 
 ## Windows
 
@@ -55,15 +56,11 @@ Extract the zip, open a terminal in the extracted folder, and run
 (including PATH setup and a first-launch latency note) are in `README-WIN.txt`
 inside the zip.
 
-### Desenvolvimento
+## Development
 
 ```bash
-# Testes
-uv run pytest
-uv run pytest --cov=src/reconciler/core --cov-report=term-missing
-
-# Qualidade de código
-uv run ruff check .
-uv run ruff format .
-uv run mypy src/reconciler/core
+uv run pytest                                                    # run tests
+uv run pytest --cov=src/reconciler/core --cov-report=term-missing  # with coverage
+uv run ruff check . && uv run ruff format .                      # lint + format
+uv run mypy src/reconciler/core                                  # type check
 ```
