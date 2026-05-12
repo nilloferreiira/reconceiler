@@ -66,3 +66,8 @@ class AutoFixer(Protocol):
 @runtime_checkable
 class Updater(Protocol):
     def apply(self, table: Table, spec: UpdateSpec) -> tuple[Table, list[FixChange]]: ...
+
+
+@runtime_checkable
+class UpdateDispatcher(Protocol):
+    def dispatch(self, table: Table, spec: UpdateSpec) -> tuple[Table, list[FixChange]]: ...
