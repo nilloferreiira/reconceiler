@@ -5,11 +5,15 @@ from unittest.mock import MagicMock
 import pytest
 
 from reconciler.core.application.use_cases.describe import DescribeUseCase
-from reconciler.core.domain.describe_types import ColumnInfo, DescribeResult, SessionInfo, TableInfo
+from reconciler.core.domain.describe_types import (
+    ColumnInfo,
+    DescribeResult,
+    SessionInfo,
+    TableInfo,
+)
 from reconciler.core.domain.entities import Cell, Column, Sheet, Table, Workbook
 from reconciler.core.domain.value_objects import CellPosition, ColumnId, TableId
 from reconciler.core.session.exceptions import SessionNotFoundError, StaleSessionError
-
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -41,7 +45,7 @@ def _make_table(table_id: str, columns: list[Column]) -> Table:
 def _make_workbook(*tables_per_sheet: list[Table]) -> tuple[Workbook, list[list[Table]]]:
     """Returns a Workbook and the corresponding tables list per sheet."""
     sheets = []
-    for i, tables in enumerate(tables_per_sheet):
+    for i, _tables in enumerate(tables_per_sheet):
         sheet = Sheet(name=f"Sheet{i}", raw_cells=())
         sheets.append(sheet)
     return Workbook(sheets=tuple(sheets)), list(tables_per_sheet)
