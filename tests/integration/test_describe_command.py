@@ -37,9 +37,7 @@ class TestDescribeCommand:
         result = runner.invoke(app, ["describe"])
         assert result.exit_code == 0
 
-    def test_output_is_valid_json(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_output_is_valid_json(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.chdir(tmp_path)
         runner.invoke(app, ["load", str(FIXTURES / "simple_one_sheet.xlsx")])
         result = runner.invoke(app, ["describe"])
@@ -57,9 +55,7 @@ class TestDescribeCommand:
         assert "tables" in parsed
         assert "session" in parsed
 
-    def test_json_has_status_key(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_json_has_status_key(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.chdir(tmp_path)
         runner.invoke(app, ["load", str(FIXTURES / "simple_one_sheet.xlsx")])
         result = runner.invoke(app, ["describe"])
@@ -91,9 +87,7 @@ class TestDescribeCommand:
             assert "name" in col
             assert isinstance(col["name"], str)
 
-    def test_sample_values_is_a_list(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_sample_values_is_a_list(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.chdir(tmp_path)
         runner.invoke(app, ["load", str(FIXTURES / "simple_one_sheet.xlsx")])
         result = runner.invoke(app, ["describe"])
@@ -114,9 +108,7 @@ class TestDescribeCommand:
             for col in table["columns"]:
                 assert len(col["sample_values"]) <= 5
 
-    def test_table_has_table_id(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_table_has_table_id(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.chdir(tmp_path)
         runner.invoke(app, ["load", str(FIXTURES / "simple_one_sheet.xlsx")])
         result = runner.invoke(app, ["describe"])
@@ -156,9 +148,7 @@ class TestDescribeCommand:
         # multi_sheet has more than one sheet, so at least 2 tables expected
         assert len(parsed["tables"]) >= 2
 
-    def test_row_count_is_integer(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_row_count_is_integer(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.chdir(tmp_path)
         runner.invoke(app, ["load", str(FIXTURES / "simple_one_sheet.xlsx")])
         result = runner.invoke(app, ["describe"])
