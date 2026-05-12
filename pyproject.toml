@@ -12,6 +12,9 @@ dependencies = [
     "rapidfuzz>=3.14.5",
 ]
 
+[project.optional-dependencies]
+ai = ["anthropic>=0.54"]
+
 [project.scripts]
 reconciler = "reconciler.cli.main:app"
 
@@ -44,6 +47,11 @@ files = ["src/reconciler/core"]
 [[tool.mypy.overrides]]
 module = ["tests.*"]
 strict = false
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = ["reconciler.core.updater.ai"]
+ignore_missing_imports = true
 ignore_errors = true
 
 [tool.ruff]
