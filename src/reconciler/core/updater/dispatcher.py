@@ -17,12 +17,14 @@ from reconciler.core.updater.template import TemplateUpdater
 class UpdaterDispatcher:
     """Route an ``UpdateSpec`` to the appropriate ``Updater`` implementation.
 
-    Handles ``SetUpdateSpec``, ``TemplateUpdateSpec``, and ``LookupUpdateSpec``.
+    Handles all four spec types: ``SetUpdateSpec``, ``TemplateUpdateSpec``,
+    ``LookupUpdateSpec``, and ``AIUpdateSpec``.
     For ``LookupUpdateSpec``, an injectable ``WorkbookReader`` and
     ``TableParser`` must be supplied at construction time; omitting them
     causes a ``ValueError`` when a ``LookupUpdateSpec`` is dispatched.
-    ``AIUpdateSpec`` still raises ``NotImplementedError`` and will be wired
-    in PR-7.
+    For ``AIUpdateSpec``, the ``anthropic`` package must be installed
+    (``pip install reconciler[ai]``); a ``NotImplementedError`` is raised
+    when it is absent.
     """
 
     def __init__(
