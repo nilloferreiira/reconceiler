@@ -51,5 +51,12 @@ class UpdaterDispatcher:
                 )
             return self._lookup_updater.apply(table, spec)
         if isinstance(spec, AIUpdateSpec):
-            raise NotImplementedError("AIUpdater is not yet implemented. It will be added in PR-7.")
+            try:
+                from reconciler.core.updater.ai import AIUpdater
+
+                return AIUpdater().apply(table, spec)
+            except ImportError as exc:
+                raise NotImplementedError(
+                    "AIUpdater requires 'anthropic'. Install with: pip install reconciler[ai]"
+                ) from exc
         raise TypeError(f"Unsupported UpdateSpec type: {type(spec)}")

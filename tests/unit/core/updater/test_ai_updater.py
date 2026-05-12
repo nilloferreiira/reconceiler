@@ -6,12 +6,14 @@ from unittest.mock import MagicMock
 
 import pytest
 
-anthropic = pytest.importorskip("anthropic", reason="anthropic not installed — skipping AIUpdater tests")
+anthropic = pytest.importorskip(  # noqa: E402
+    "anthropic", reason="anthropic not installed — skipping AIUpdater tests"
+)
 
-from reconciler.core.domain.entities import Cell, Column, Table
-from reconciler.core.domain.update_specs import AIUpdateSpec
-from reconciler.core.domain.value_objects import CellPosition, ColumnId, TableId
-from reconciler.core.updater.ai import AIUpdater
+from reconciler.core.domain.entities import Cell, Column, Table  # noqa: E402
+from reconciler.core.domain.update_specs import AIUpdateSpec  # noqa: E402
+from reconciler.core.domain.value_objects import CellPosition, ColumnId, TableId  # noqa: E402
+from reconciler.core.updater.ai import AIUpdater  # noqa: E402
 
 
 def _make_table(col_name: str = "name", values: list[Any] = None) -> Table:
