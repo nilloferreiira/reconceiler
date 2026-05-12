@@ -17,12 +17,14 @@ from reconciler.core.updater.template import TemplateUpdater
 class UpdaterDispatcher:
     """Route an ``UpdateSpec`` to the appropriate ``Updater`` implementation.
 
-    Handles ``SetUpdateSpec``, ``TemplateUpdateSpec``, and ``LookupUpdateSpec``.
+    Handles all four spec types: ``SetUpdateSpec``, ``TemplateUpdateSpec``,
+    ``LookupUpdateSpec``, and ``AIUpdateSpec``.
     For ``LookupUpdateSpec``, an injectable ``WorkbookReader`` and
     ``TableParser`` must be supplied at construction time; omitting them
     causes a ``ValueError`` when a ``LookupUpdateSpec`` is dispatched.
-    ``AIUpdateSpec`` still raises ``NotImplementedError`` and will be wired
-    in PR-7.
+    For ``AIUpdateSpec``, the ``anthropic`` package must be installed
+    (``pip install reconciler[ai]``); a ``NotImplementedError`` is raised
+    when it is absent.
     """
 
     def __init__(
@@ -51,5 +53,12 @@ class UpdaterDispatcher:
                 )
             return self._lookup_updater.apply(table, spec)
         if isinstance(spec, AIUpdateSpec):
-            raise NotImplementedError("AIUpdater is not yet implemented. It will be added in PR-7.")
+            try:
+                from reconciler.core.updater.ai import AIUpdater
+
+                return AIUpdater().apply(table, spec)
+            except ImportError as exc:
+                raise NotImplementedError(
+                    "AIUpdater requires 'anthropic'. Install with: pip install reconciler[ai]"
+                ) from exc
         raise TypeError(f"Unsupported UpdateSpec type: {type(spec)}")
