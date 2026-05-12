@@ -25,6 +25,3 @@ class TestUpdateHelpCommand:
         result = runner.invoke(app, ["update", "--help"])
         assert "lookup" in result.output
 
-    def test_update_help_lists_ai_subcommand(self) -> None:
-        result = runner.invoke(app, ["update", "--help"])
-        assert "ai" in result.output

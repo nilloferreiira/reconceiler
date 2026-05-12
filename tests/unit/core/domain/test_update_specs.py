@@ -5,7 +5,6 @@ from pathlib import Path
 import pytest
 
 from reconciler.core.domain.update_specs import (
-    AIUpdateSpec,
     LookupUpdateSpec,
     SetUpdateSpec,
     TemplateUpdateSpec,
@@ -128,27 +127,3 @@ class TestLookupUpdateSpec:
         assert len({spec, spec}) == 1
 
 
-class TestAIUpdateSpec:
-    def test_construction(self) -> None:
-        spec = AIUpdateSpec(
-            table_id=TableId("t1"),
-            column="summary",
-            prompt="Summarize the content of column 'description'.",
-        )
-        assert spec.table_id == TableId("t1")
-        assert spec.column == "summary"
-        assert spec.prompt == "Summarize the content of column 'description'."
-
-    def test_immutable(self) -> None:
-        spec = AIUpdateSpec(table_id=TableId("t1"), column="col", prompt="Do something")
-        with pytest.raises((AttributeError, TypeError)):
-            spec.prompt = "Do another thing"  # type: ignore[misc]
-
-    def test_equality(self) -> None:
-        a = AIUpdateSpec(table_id=TableId("t1"), column="col", prompt="p")
-        b = AIUpdateSpec(table_id=TableId("t1"), column="col", prompt="p")
-        assert a == b
-
-    def test_hashable(self) -> None:
-        spec = AIUpdateSpec(table_id=TableId("t1"), column="col", prompt="p")
-        assert len({spec, spec}) == 1

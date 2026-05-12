@@ -8,7 +8,7 @@ Definir as entidades, value objects, erros e protocolos que formam a linguagem u
 - `value_objects.py` — `TableId`, `ColumnId`, `CellPosition`, `FileHash`.
 - `issues.py` — `Issue`, `IssueSeverity`, `IssueType`.
 - `protocols.py` — `WorkbookReader`, `WorkbookWriter`, `SessionStore`, `TableParser`, `Validator`, `AutoFixer`, `Updater`, `UpdateDispatcher`.
-- `update_specs.py` — `SetUpdateSpec`, `TemplateUpdateSpec`, `LookupUpdateSpec`, `AIUpdateSpec`, `UpdateSpec`.
+- `update_specs.py` — `SetUpdateSpec`, `TemplateUpdateSpec`, `LookupUpdateSpec`, `UpdateSpec`.
 - `describe_types.py` — `ColumnInfo`, `TableInfo`, `SessionInfo`, `DescribeResult`.
 - `exceptions.py` — `SessionNotFoundError`, `StaleSessionError`.
 
@@ -21,7 +21,7 @@ Definir as entidades, value objects, erros e protocolos que formam a linguagem u
 - `value_objects.py`: `TableId`, `ColumnId`, `CellPosition`, `FileHash`
 - `issues.py`: `Issue`, `IssueSeverity`, `IssueType`
 - `protocols.py`: `WorkbookReader`, `WorkbookWriter`, `SessionStore`, `TableParser`, `Validator`, `AutoFixer`, `Updater`, `UpdateDispatcher`, `FixChange`
-- `update_specs.py`: `SetUpdateSpec`, `TemplateUpdateSpec`, `LookupUpdateSpec`, `AIUpdateSpec`, `UpdateSpec`
+- `update_specs.py`: `SetUpdateSpec`, `TemplateUpdateSpec`, `LookupUpdateSpec`, `UpdateSpec`
 - `describe_types.py`: `ColumnInfo`, `TableInfo`, `SessionInfo`, `DescribeResult`
 - `exceptions.py`: `SessionNotFoundError`, `StaleSessionError`
 

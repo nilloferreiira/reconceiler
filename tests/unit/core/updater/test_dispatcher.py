@@ -6,7 +6,6 @@ import pytest
 
 from reconciler.core.domain.entities import Cell, Column, Table
 from reconciler.core.domain.update_specs import (
-    AIUpdateSpec,
     LookupUpdateSpec,
     SetUpdateSpec,
     TemplateUpdateSpec,
@@ -67,13 +66,3 @@ class TestUpdaterDispatcher:
         with pytest.raises(ValueError, match="reader"):
             dispatcher.dispatch(table, spec)
 
-    def test_dispatch_ai_spec_raises_not_implemented(self) -> None:
-        table = _make_table()
-        spec = AIUpdateSpec(
-            table_id=TableId("T1"),
-            column="name",
-            prompt="Rewrite this",
-        )
-        dispatcher = UpdaterDispatcher()
-        with pytest.raises(NotImplementedError):
-            dispatcher.dispatch(table, spec)

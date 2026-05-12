@@ -46,16 +46,4 @@ class LookupUpdateSpec:
     template: str = field(default="{lookup_value}")
 
 
-@dataclass(frozen=True)
-class AIUpdateSpec:
-    """Send column values to Claude via the Anthropic SDK.
-
-    The ``prompt`` is a user-supplied instruction describing what to compute.
-    """
-
-    table_id: TableId
-    column: str
-    prompt: str
-
-
-UpdateSpec = SetUpdateSpec | TemplateUpdateSpec | LookupUpdateSpec | AIUpdateSpec
+UpdateSpec = SetUpdateSpec | TemplateUpdateSpec | LookupUpdateSpec

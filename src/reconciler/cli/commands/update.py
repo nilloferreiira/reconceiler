@@ -9,7 +9,6 @@ from rich.table import Table as RichTable
 from reconciler.core.application.use_cases.update import UpdateResult, UpdateUseCase
 from reconciler.core.domain.exceptions import SessionNotFoundError, StaleSessionError
 from reconciler.core.domain.update_specs import (
-    AIUpdateSpec,
     LookupUpdateSpec,
     SetUpdateSpec,
     TemplateUpdateSpec,
@@ -155,38 +154,3 @@ def lookup_cmd(
     _display_result(result)
 
 
-@update_app.command("ai")
-def ai_cmd(
-    table: str = typer.Option(..., "--table", help="Table ID to update."),
-    column: str = typer.Option(..., "--column", help="Column name to update."),
-    prompt: str = typer.Option(
-        ..., "--prompt", help="Instruction describing what to compute for each row."
-    ),
-) -> None:
-    """Update a column using the Anthropic Claude AI (requires reconciler[ai])."""
-    try:
-        import anthropic  # noqa: F401
-    except ImportError as exc:
-        stderr_console.print(
-            "[bold red]Error:[/bold red] The 'anthropic' package is not installed. "
-            "Install it with: pip install reconciler\\[ai]",
-            highlight=False,
-        )
-        raise typer.Exit(code=2) from exc
-
-    session = FileSessionStore(base_path=Path.cwd())
-    parser = ExcelTableParser()
-    dispatcher = UpdaterDispatcher()
-    spec = AIUpdateSpec(table_id=TableId(table), column=column, prompt=prompt)
-    use_case = UpdateUseCase(session=session, parser=parser, dispatcher=dispatcher, spec=spec)
-
-    try:
-        result = use_case.execute()
-    except (SessionNotFoundError, StaleSessionError) as exc:
-        stderr_console.print(f"[bold red]Error:[/bold red] {exc}", highlight=False)
-        raise typer.Exit(code=2) from exc
-    except NotImplementedError as exc:
-        stderr_console.print(f"[bold red]Error:[/bold red] {exc}", highlight=False)
-        raise typer.Exit(code=2) from exc
-
-    _display_result(result)

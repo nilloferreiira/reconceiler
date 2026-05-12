@@ -3,7 +3,6 @@ from __future__ import annotations
 from reconciler.core.domain.entities import Table
 from reconciler.core.domain.protocols import FixChange, TableParser, WorkbookReader
 from reconciler.core.domain.update_specs import (
-    AIUpdateSpec,
     LookupUpdateSpec,
     SetUpdateSpec,
     TemplateUpdateSpec,
@@ -17,14 +16,10 @@ from reconciler.core.updater.template import TemplateUpdater
 class UpdaterDispatcher:
     """Route an ``UpdateSpec`` to the appropriate ``Updater`` implementation.
 
-    Handles all four spec types: ``SetUpdateSpec``, ``TemplateUpdateSpec``,
-    ``LookupUpdateSpec``, and ``AIUpdateSpec``.
+    Handles ``SetUpdateSpec``, ``TemplateUpdateSpec``, and ``LookupUpdateSpec``.
     For ``LookupUpdateSpec``, an injectable ``WorkbookReader`` and
     ``TableParser`` must be supplied at construction time; omitting them
     causes a ``ValueError`` when a ``LookupUpdateSpec`` is dispatched.
-    For ``AIUpdateSpec``, the ``anthropic`` package must be installed
-    (``pip install reconciler[ai]``); a ``NotImplementedError`` is raised
-    when it is absent.
     """
 
     def __init__(
@@ -52,13 +47,4 @@ class UpdaterDispatcher:
                     "LookupUpdateSpec. Pass them via UpdaterDispatcher(reader=..., parser=...)."
                 )
             return self._lookup_updater.apply(table, spec)
-        if isinstance(spec, AIUpdateSpec):
-            try:
-                from reconciler.core.updater.ai import AIUpdater
-
-                return AIUpdater().apply(table, spec)
-            except ImportError as exc:
-                raise NotImplementedError(
-                    "AIUpdater requires 'anthropic'. Install with: pip install reconciler[ai]"
-                ) from exc
         raise TypeError(f"Unsupported UpdateSpec type: {type(spec)}")
