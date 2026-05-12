@@ -11,6 +11,7 @@ from reconciler.core.domain.exceptions import SessionNotFoundError
 from reconciler.core.parsers.table_parser import ExcelTableParser
 from reconciler.core.session.file_session_store import FileSessionStore
 
+stdout_console = Console(highlight=False, markup=False)
 stderr_console = Console(stderr=True)
 
 
@@ -47,4 +48,4 @@ def describe() -> None:
             for table in result.tables
         ],
     }
-    print(json.dumps(output, indent=2, default=str))
+    stdout_console.print(json.dumps(output, indent=2, default=str))
