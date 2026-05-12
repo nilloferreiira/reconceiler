@@ -210,7 +210,7 @@ class TestLookupUpdater:
         assert changes[0].row_index == 0
 
     def test_no_match_emits_zero_changes(self) -> None:
-        source = _make_table("T1", ["id", "val"], [["A"], ["B"]])
+        source = _make_table("T1", ["id", "val"], [["A", "x"], ["B", "y"]])
         reader, parser, _ = _make_reader_and_parser(
             ["id", "val"],
             [["Z", "irrelevant"]],
@@ -222,9 +222,6 @@ class TestLookupUpdater:
             match_on="id",
             take_value="val",
         )
-
-        # Override source to have 2 columns
-        source = _make_table("T1", ["id", "val"], [["A", "x"], ["B", "y"]])
 
         updater = LookupUpdater(reader=reader, parser=parser)
         _, changes = updater.apply(source, spec)
