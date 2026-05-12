@@ -8,8 +8,8 @@ from reconciler.core.domain.describe_types import (
     SessionInfo,
     TableInfo,
 )
+from reconciler.core.domain.exceptions import SessionNotFoundError, StaleSessionError
 from reconciler.core.domain.protocols import SessionStore, TableParser
-from reconciler.core.session.exceptions import SessionNotFoundError, StaleSessionError
 
 _SAMPLE_CAP = 5
 
@@ -44,16 +44,12 @@ class DescribeUseCase:
                         name=col.id.value,
                         row_count=len(col.cells),
                         sample_values=tuple(
-                            cell.value
-                            for cell in col.cells
-                            if cell.value is not None
+                            cell.value for cell in col.cells if cell.value is not None
                         )[:_SAMPLE_CAP],
                     )
                     for col in table.columns
                 )
-                table_infos.append(
-                    TableInfo(table_id=table.id, columns=column_infos)
-                )
+                table_infos.append(TableInfo(table_id=table.id, columns=column_infos))
 
         source_paths: tuple[str, ...] = tuple(metadata.get("source_paths", []))
         created_at: str = metadata.get("created_at", "")
