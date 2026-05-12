@@ -8,6 +8,7 @@ from reconciler.cli.commands.describe import describe
 from reconciler.cli.commands.export import export
 from reconciler.cli.commands.load import load
 from reconciler.cli.commands.status import status
+from reconciler.cli.commands.update import update_app
 from reconciler.cli.commands.validate import validate
 
 app = typer.Typer(name="reconciler", no_args_is_help=True)
@@ -25,3 +26,4 @@ app.command("export")(export)
 app.command("status")(status)
 app.command("clear")(clear)
 app.command("describe")(describe)
+app.add_typer(update_app, name="update")

@@ -57,11 +57,11 @@ class TemplateUpdater:
             )
 
         # Build row-oriented lookup: row_index → {col_name: value}
-        num_rows = max((len(col.cells) for col in table.columns), default=0)
-        row_contexts: list[dict[str, Any]] = [{} for _ in range(num_rows)]
+        # Use a dict keyed by actual row position to handle non-zero-based indices.
+        row_contexts: dict[int, dict[str, Any]] = {}
         for col in table.columns:
             for cell in col.cells:
-                row_contexts[cell.position.row][col.id.value] = cell.value
+                row_contexts.setdefault(cell.position.row, {})[col.id.value] = cell.value
 
         changes: list[FixChange] = []
         new_columns: list[Column] = []
@@ -73,7 +73,7 @@ class TemplateUpdater:
 
             new_cells: list[Cell] = []
             for cell in col.cells:
-                ctx = _SafeFormatMap(row_contexts[cell.position.row])
+                ctx = _SafeFormatMap(row_contexts.get(cell.position.row, {}))
                 computed = spec.template.format_map(ctx)
 
                 if ctx.has_missing:

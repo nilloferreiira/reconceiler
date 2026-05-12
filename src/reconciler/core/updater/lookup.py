@@ -66,27 +66,27 @@ class LookupUpdater:
         # ------------------------------------------------------------------
         # 3. Build lookup dict: match_on_value → take_value_value
         # ------------------------------------------------------------------
-        num_lookup_rows = max((len(col.cells) for col in lookup_table.columns), default=0)
-        lookup_row_contexts: list[dict[str, Any]] = [{} for _ in range(num_lookup_rows)]
+        # Use a dict keyed by actual row position to handle non-zero-based indices.
+        lookup_row_contexts: dict[int, dict[str, Any]] = {}
         for col in lookup_table.columns:
             for cell in col.cells:
-                lookup_row_contexts[cell.position.row][col.id.value] = cell.value
+                lookup_row_contexts.setdefault(cell.position.row, {})[col.id.value] = cell.value
 
         lookup_dict: dict[Any, Any] = {
             ctx[spec.match_on]: ctx[spec.take_value]
-            for ctx in lookup_row_contexts
+            for ctx in lookup_row_contexts.values()
             if spec.match_on in ctx and spec.take_value in ctx
         }
 
         # ------------------------------------------------------------------
         # 4. Apply join to source table
         # ------------------------------------------------------------------
-        # Build a row-oriented view of the source table for fast access
-        num_source_rows = max((len(col.cells) for col in table.columns), default=0)
-        source_row_contexts: list[dict[str, Any]] = [{} for _ in range(num_source_rows)]
+        # Build a row-oriented view of the source table for fast access.
+        # Use a dict keyed by actual row position to handle non-zero-based indices.
+        source_row_contexts: dict[int, dict[str, Any]] = {}
         for col in table.columns:
             for cell in col.cells:
-                source_row_contexts[cell.position.row][col.id.value] = cell.value
+                source_row_contexts.setdefault(cell.position.row, {})[col.id.value] = cell.value
 
         changes: list[FixChange] = []
         new_columns: list[Column] = []
