@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from reconciler.core.domain.entities import Table
-from reconciler.core.domain.protocols import FixChange
+from reconciler.core.domain.protocols import FixChange, TableParser, WorkbookReader
 from reconciler.core.domain.update_specs import (
     AIUpdateSpec,
     LookupUpdateSpec,
@@ -9,6 +9,7 @@ from reconciler.core.domain.update_specs import (
     TemplateUpdateSpec,
     UpdateSpec,
 )
+from reconciler.core.updater.lookup import LookupUpdater
 from reconciler.core.updater.set_value import SetValueUpdater
 from reconciler.core.updater.template import TemplateUpdater
 
@@ -16,14 +17,26 @@ from reconciler.core.updater.template import TemplateUpdater
 class UpdaterDispatcher:
     """Route an ``UpdateSpec`` to the appropriate ``Updater`` implementation.
 
-    Currently handles ``SetUpdateSpec`` and ``TemplateUpdateSpec``.
-    ``LookupUpdateSpec`` and ``AIUpdateSpec`` raise ``NotImplementedError``
-    and will be wired in PR-5 and PR-7 respectively.
+    Handles ``SetUpdateSpec``, ``TemplateUpdateSpec``, and ``LookupUpdateSpec``.
+    For ``LookupUpdateSpec``, an injectable ``WorkbookReader`` and
+    ``TableParser`` must be supplied at construction time; omitting them
+    causes a ``ValueError`` when a ``LookupUpdateSpec`` is dispatched.
+    ``AIUpdateSpec`` still raises ``NotImplementedError`` and will be wired
+    in PR-7.
     """
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        reader: WorkbookReader | None = None,
+        parser: TableParser | None = None,
+    ) -> None:
         self._set_updater = SetValueUpdater()
         self._template_updater = TemplateUpdater()
+        self._lookup_updater: LookupUpdater | None = (
+            LookupUpdater(reader=reader, parser=parser)
+            if reader is not None and parser is not None
+            else None
+        )
 
     def dispatch(self, table: Table, spec: UpdateSpec) -> tuple[Table, list[FixChange]]:
         if isinstance(spec, SetUpdateSpec):
@@ -31,9 +44,12 @@ class UpdaterDispatcher:
         if isinstance(spec, TemplateUpdateSpec):
             return self._template_updater.apply(table, spec)
         if isinstance(spec, LookupUpdateSpec):
-            raise NotImplementedError(
-                "LookupUpdater is not yet implemented. It will be added in PR-5."
-            )
+            if self._lookup_updater is None:
+                raise ValueError(
+                    "UpdaterDispatcher requires a reader and parser to dispatch "
+                    "LookupUpdateSpec. Pass them via UpdaterDispatcher(reader=..., parser=...)."
+                )
+            return self._lookup_updater.apply(table, spec)
         if isinstance(spec, AIUpdateSpec):
             raise NotImplementedError("AIUpdater is not yet implemented. It will be added in PR-7.")
         raise TypeError(f"Unsupported UpdateSpec type: {type(spec)}")
