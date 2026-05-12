@@ -9,6 +9,7 @@ from reconciler.core.domain.protocols import (
     FixChange,
     SessionStore,
     TableParser,
+    Updater,
     Validator,
     WorkbookReader,
     WorkbookWriter,
@@ -52,6 +53,9 @@ class _StubSessionStore:
     def get_source_paths(self) -> list[Path]:
         raise NotImplementedError
 
+    def get_metadata(self) -> dict[str, object]:
+        raise NotImplementedError
+
 
 class _StubTableParser:
     def parse(self, sheet: Sheet) -> list[Table]:
@@ -65,6 +69,11 @@ class _StubValidator:
 
 class _StubAutoFixer:
     def fix(self, table: Table, issues: list[Issue]) -> tuple[Table, list[FixChange]]:
+        raise NotImplementedError
+
+
+class _StubUpdater:
+    def apply(self, table: Table, spec: object) -> tuple[Table, list[FixChange]]:
         raise NotImplementedError
 
 
@@ -119,6 +128,14 @@ class TestAutoFixerProtocol:
 
     def test_object_without_method_does_not_satisfy(self) -> None:
         assert not isinstance(object(), AutoFixer)
+
+
+class TestUpdaterProtocol:
+    def test_stub_satisfies_protocol(self) -> None:
+        assert isinstance(_StubUpdater(), Updater)
+
+    def test_object_without_method_does_not_satisfy(self) -> None:
+        assert not isinstance(object(), Updater)
 
 
 # ---------------------------------------------------------------------------

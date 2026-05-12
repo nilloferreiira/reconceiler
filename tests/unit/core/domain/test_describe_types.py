@@ -128,8 +128,6 @@ class TestDescribeResult:
     def test_with_tables(self) -> None:
         col = ColumnInfo(name="name", sample_values=("Alice", "Bob"), row_count=50)
         table = TableInfo(table_id=TableId("sheet_0"), columns=(col,))
-        result = DescribeResult(
-            tables=(table,), session=self._make_session_info(), status="fresh"
-        )
+        result = DescribeResult(tables=(table,), session=self._make_session_info(), status="fresh")
         assert len(result.tables) == 1
         assert result.tables[0].table_id == TableId("sheet_0")

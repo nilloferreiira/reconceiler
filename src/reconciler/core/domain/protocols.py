@@ -44,6 +44,8 @@ class SessionStore(Protocol):
 
     def get_source_paths(self) -> list[Path]: ...
 
+    def get_metadata(self) -> dict[str, Any]: ...
+
 
 @runtime_checkable
 class TableParser(Protocol):
@@ -58,3 +60,8 @@ class Validator(Protocol):
 @runtime_checkable
 class AutoFixer(Protocol):
     def fix(self, table: Table, issues: list[Issue]) -> tuple[Table, list[FixChange]]: ...
+
+
+@runtime_checkable
+class Updater(Protocol):
+    def apply(self, table: Table, spec: Any) -> tuple[Table, list[FixChange]]: ...
