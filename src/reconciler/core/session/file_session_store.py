@@ -132,3 +132,9 @@ class FileSessionStore:
             raise SessionNotFoundError("No session found. Run 'reconciler load <file>' first.")
         session = json.loads(self._session_file.read_text(encoding="utf-8"))
         return [Path(p) for p in session.get("source_paths", [])]
+
+    def get_metadata(self) -> dict[str, Any]:
+        if not self.exists():
+            raise SessionNotFoundError("No session found. Run 'reconciler load <file>' first.")
+        result: dict[str, Any] = json.loads(self._session_file.read_text(encoding="utf-8"))
+        return result
