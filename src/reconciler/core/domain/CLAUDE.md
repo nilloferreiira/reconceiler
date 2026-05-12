@@ -10,6 +10,7 @@ Definir as entidades, value objects, erros e protocolos que formam a linguagem u
 - `protocols.py` — `WorkbookReader`, `WorkbookWriter`, `SessionStore`, `TableParser`, `Validator`, `AutoFixer`, `Updater`.
 - `update_specs.py` — `SetUpdateSpec`, `TemplateUpdateSpec`, `LookupUpdateSpec`, `AIUpdateSpec`, `UpdateSpec`.
 - `describe_types.py` — `ColumnInfo`, `TableInfo`, `SessionInfo`, `DescribeResult`.
+- `exceptions.py` — `SessionNotFoundError`, `StaleSessionError`.
 
 ## Não-responsabilidades
 - Implementações concretas → `core/{excel,session,validators,...}`.
@@ -22,6 +23,7 @@ Definir as entidades, value objects, erros e protocolos que formam a linguagem u
 - `protocols.py`: `WorkbookReader`, `WorkbookWriter`, `SessionStore`, `TableParser`, `Validator`, `AutoFixer`, `Updater`, `FixChange`
 - `update_specs.py`: `SetUpdateSpec`, `TemplateUpdateSpec`, `LookupUpdateSpec`, `AIUpdateSpec`, `UpdateSpec`
 - `describe_types.py`: `ColumnInfo`, `TableInfo`, `SessionInfo`, `DescribeResult`
+- `exceptions.py`: `SessionNotFoundError`, `StaleSessionError`
 
 ## Padrões
 - Zero dependências externas — apenas stdlib e `typing`.
