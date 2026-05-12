@@ -28,6 +28,7 @@ update_app = typer.Typer(
 
 stdout_console = Console(highlight=False, markup=False)
 stderr_console = Console(stderr=True, highlight=False)
+table_console = Console()
 
 
 def _display_result(result: UpdateResult) -> None:
@@ -50,8 +51,7 @@ def _display_result(result: UpdateResult) -> None:
             str(change.after),
         )
 
-    rich_console = Console()
-    rich_console.print(table)
+    table_console.print(table)
 
 
 @update_app.command("set")
