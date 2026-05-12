@@ -4,6 +4,7 @@ import typer
 
 from reconciler.cli.commands.autofix import autofix
 from reconciler.cli.commands.clear import clear
+from reconciler.cli.commands.describe import describe
 from reconciler.cli.commands.export import export
 from reconciler.cli.commands.load import load
 from reconciler.cli.commands.status import status
@@ -23,3 +24,4 @@ app.command("autofix")(autofix)
 app.command("export")(export)
 app.command("status")(status)
 app.command("clear")(clear)
+app.command("describe")(describe)
