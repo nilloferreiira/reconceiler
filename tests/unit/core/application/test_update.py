@@ -14,7 +14,6 @@ from reconciler.core.session.exceptions import SessionNotFoundError, StaleSessio
 
 def _make_workbook(table_id: str = "S_table_0") -> Workbook:
     cells = (Cell(CellPosition(0, 0), "alice"),)
-    col = Column(id=ColumnId("name"), cells=cells)
     sheet = Sheet(name="S", raw_cells=cells)
     return Workbook(sheets=(sheet,))
 

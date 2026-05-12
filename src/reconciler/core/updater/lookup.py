@@ -37,9 +37,7 @@ class LookupUpdater:
         workbook = self._reader.read(spec.lookup_file)
         lookup_tables = self._parser.parse(workbook.sheets[0])
         if not lookup_tables:
-            raise ValueError(
-                f"No tables found in lookup file '{spec.lookup_file}'."
-            )
+            raise ValueError(f"No tables found in lookup file '{spec.lookup_file}'.")
         lookup_table = lookup_tables[0]
 
         # ------------------------------------------------------------------
@@ -61,9 +59,7 @@ class LookupUpdater:
         # ------------------------------------------------------------------
         # 3. Build lookup dict: match_on_value → take_value_value
         # ------------------------------------------------------------------
-        num_lookup_rows = max(
-            (len(col.cells) for col in lookup_table.columns), default=0
-        )
+        num_lookup_rows = max((len(col.cells) for col in lookup_table.columns), default=0)
         lookup_row_contexts: list[dict[str, Any]] = [{} for _ in range(num_lookup_rows)]
         for col in lookup_table.columns:
             for cell in col.cells:
@@ -79,9 +75,7 @@ class LookupUpdater:
         # 4. Apply join to source table
         # ------------------------------------------------------------------
         # Build a row-oriented view of the source table for fast access
-        num_source_rows = max(
-            (len(col.cells) for col in table.columns), default=0
-        )
+        num_source_rows = max((len(col.cells) for col in table.columns), default=0)
         source_row_contexts: list[dict[str, Any]] = [{} for _ in range(num_source_rows)]
         for col in table.columns:
             for cell in col.cells:

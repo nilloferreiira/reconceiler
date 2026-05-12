@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
@@ -11,7 +10,6 @@ from reconciler.core.domain.protocols import FixChange, TableParser, WorkbookRea
 from reconciler.core.domain.update_specs import LookupUpdateSpec
 from reconciler.core.domain.value_objects import CellPosition, ColumnId, TableId
 from reconciler.core.updater.lookup import LookupUpdater
-
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -26,9 +24,7 @@ def _make_table(
     """Build a Table from column names and row-oriented data."""
     columns: list[Column] = []
     for ci, name in enumerate(col_names):
-        cells = tuple(
-            Cell(CellPosition(ri, ci), rows[ri][ci]) for ri in range(len(rows))
-        )
+        cells = tuple(Cell(CellPosition(ri, ci), rows[ri][ci]) for ri in range(len(rows)))
         columns.append(Column(id=ColumnId(name), cells=cells))
     return Table(id=TableId(table_id), columns=tuple(columns))
 

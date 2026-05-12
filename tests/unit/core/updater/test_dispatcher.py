@@ -53,7 +53,8 @@ class TestUpdaterDispatcher:
         assert isinstance(new_table, Table)
         assert len(changes) == 1
 
-    def test_dispatch_lookup_spec_raises_not_implemented(self) -> None:
+    def test_dispatch_lookup_spec_raises_value_error_without_reader_parser(self) -> None:
+        """Without reader/parser, dispatching LookupUpdateSpec raises ValueError."""
         table = _make_table()
         spec = LookupUpdateSpec(
             table_id=TableId("T1"),
@@ -62,8 +63,8 @@ class TestUpdaterDispatcher:
             match_on="id",
             take_value="name",
         )
-        dispatcher = UpdaterDispatcher()
-        with pytest.raises(NotImplementedError):
+        dispatcher = UpdaterDispatcher()  # no reader / parser
+        with pytest.raises(ValueError, match="reader"):
             dispatcher.dispatch(table, spec)
 
     def test_dispatch_ai_spec_raises_not_implemented(self) -> None:
