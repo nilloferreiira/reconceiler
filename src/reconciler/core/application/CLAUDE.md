@@ -14,7 +14,7 @@ Orquestrar os use cases do Reconciler — coordena domínio e infraestrutura sem
 - Renderização → `cli/`.
 
 ## API pública
-Classes de use case em `use_cases/`: `LoadWorkbookUseCase`, `ValidateUseCase`, `AutoFixUseCase`, `ExportUseCase`, `GenerateReportUseCase`.
+Classes de use case em `use_cases/`: `LoadWorkbookUseCase`, `ValidateUseCase`, `AutoFixUseCase`, `ExportUseCase`, `GenerateReportUseCase`, `DescribeUseCase`.
 
 ## Padrões
 - Cada use case tem um único método público (`execute(...)` ou nome descritivo).

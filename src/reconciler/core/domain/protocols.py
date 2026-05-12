@@ -6,6 +6,7 @@ from typing import Any, Protocol, runtime_checkable
 
 from reconciler.core.domain.entities import Sheet, Table, Workbook
 from reconciler.core.domain.issues import Issue
+from reconciler.core.domain.update_specs import UpdateSpec
 from reconciler.core.domain.value_objects import FileHash, TableId
 
 
@@ -44,6 +45,8 @@ class SessionStore(Protocol):
 
     def get_source_paths(self) -> list[Path]: ...
 
+    def get_metadata(self) -> dict[str, Any]: ...
+
 
 @runtime_checkable
 class TableParser(Protocol):
@@ -58,3 +61,13 @@ class Validator(Protocol):
 @runtime_checkable
 class AutoFixer(Protocol):
     def fix(self, table: Table, issues: list[Issue]) -> tuple[Table, list[FixChange]]: ...
+
+
+@runtime_checkable
+class Updater(Protocol):
+    def apply(self, table: Table, spec: UpdateSpec) -> tuple[Table, list[FixChange]]: ...
+
+
+@runtime_checkable
+class UpdateDispatcher(Protocol):
+    def dispatch(self, table: Table, spec: UpdateSpec) -> tuple[Table, list[FixChange]]: ...

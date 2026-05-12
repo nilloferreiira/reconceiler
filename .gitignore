@@ -45,3 +45,8 @@ Thumbs.db
 
 # Worktrees
 .worktrees/
+.claude/worktrees/
+
+# XLSX data files (test fixtures in tests/fixtures/ are tracked)
+*.xlsx
+!tests/fixtures/*.xlsx
