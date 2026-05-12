@@ -47,9 +47,7 @@ class TemplateUpdater:
         from reconciler.core.domain.update_specs import TemplateUpdateSpec
 
         if not isinstance(spec, TemplateUpdateSpec):
-            raise TypeError(
-                f"TemplateUpdater requires TemplateUpdateSpec, got {type(spec)}"
-            )
+            raise TypeError(f"TemplateUpdater requires TemplateUpdateSpec, got {type(spec)}")
 
         col_names = {col.id.value for col in table.columns}
         if spec.column not in col_names:
@@ -59,9 +57,7 @@ class TemplateUpdater:
             )
 
         # Build row-oriented lookup: row_index → {col_name: value}
-        num_rows = max(
-            (len(col.cells) for col in table.columns), default=0
-        )
+        num_rows = max((len(col.cells) for col in table.columns), default=0)
         row_contexts: list[dict[str, Any]] = [{} for _ in range(num_rows)]
         for col in table.columns:
             for cell in col.cells:

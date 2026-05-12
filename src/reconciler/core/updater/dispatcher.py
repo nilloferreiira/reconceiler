@@ -25,9 +25,7 @@ class UpdaterDispatcher:
         self._set_updater = SetValueUpdater()
         self._template_updater = TemplateUpdater()
 
-    def dispatch(
-        self, table: Table, spec: UpdateSpec
-    ) -> tuple[Table, list[FixChange]]:
+    def dispatch(self, table: Table, spec: UpdateSpec) -> tuple[Table, list[FixChange]]:
         if isinstance(spec, SetUpdateSpec):
             return self._set_updater.apply(table, spec)
         if isinstance(spec, TemplateUpdateSpec):
@@ -37,7 +35,5 @@ class UpdaterDispatcher:
                 "LookupUpdater is not yet implemented. It will be added in PR-5."
             )
         if isinstance(spec, AIUpdateSpec):
-            raise NotImplementedError(
-                "AIUpdater is not yet implemented. It will be added in PR-7."
-            )
+            raise NotImplementedError("AIUpdater is not yet implemented. It will be added in PR-7.")
         raise TypeError(f"Unsupported UpdateSpec type: {type(spec)}")

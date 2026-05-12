@@ -3,7 +3,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from reconciler.core.domain.entities import Cell, Sheet, Workbook
-from reconciler.core.domain.protocols import FixChange, SessionStore, TableParser
+from reconciler.core.domain.protocols import (
+    FixChange,
+    SessionStore,
+    TableParser,
+    UpdateDispatcher,
+)
 from reconciler.core.domain.update_specs import UpdateSpec
 
 
@@ -27,7 +32,7 @@ class UpdateUseCase:
         self,
         session: SessionStore,
         parser: TableParser,
-        dispatcher: object,  # UpdaterDispatcher — typed as object to avoid circular import
+        dispatcher: UpdateDispatcher,
         spec: UpdateSpec,
     ) -> None:
         self._session = session
@@ -52,7 +57,7 @@ class UpdateUseCase:
                     current_tables[idx] = table
                     continue
 
-                updated_table, changes = self._dispatcher.dispatch(table, self._spec)  # type: ignore[union-attr]
+                updated_table, changes = self._dispatcher.dispatch(table, self._spec)
                 all_changes.extend(changes)
                 current_tables[idx] = updated_table
 

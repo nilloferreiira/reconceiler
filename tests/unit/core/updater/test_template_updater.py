@@ -3,7 +3,6 @@ from __future__ import annotations
 import pytest
 
 from reconciler.core.domain.entities import Cell, Column, Table
-from reconciler.core.domain.protocols import FixChange
 from reconciler.core.domain.update_specs import TemplateUpdateSpec
 from reconciler.core.domain.value_objects import CellPosition, ColumnId, TableId
 from reconciler.core.updater.template import TemplateUpdater
@@ -13,9 +12,7 @@ def _make_table(col_names: list[str], rows: list[list[object]]) -> Table:
     """Build a Table from column names and row-oriented data."""
     columns: list[Column] = []
     for ci, name in enumerate(col_names):
-        cells = tuple(
-            Cell(CellPosition(ri, ci), rows[ri][ci]) for ri in range(len(rows))
-        )
+        cells = tuple(Cell(CellPosition(ri, ci), rows[ri][ci]) for ri in range(len(rows)))
         columns.append(Column(id=ColumnId(name), cells=cells))
     return Table(id=TableId("T1"), columns=tuple(columns))
 
@@ -73,7 +70,10 @@ class TestTemplateUpdater:
     def test_missing_template_key_leaves_cell_unchanged_no_change_emitted(
         self,
     ) -> None:
-        """When a template references a missing column, cell stays the same and no change is emitted."""
+        """When a template references a missing column, cell stays the same.
+
+        No FixChange should be emitted for cells where the context is incomplete.
+        """
         table = _make_table(
             ["first_name", "full_name"],
             [["John", "original"]],

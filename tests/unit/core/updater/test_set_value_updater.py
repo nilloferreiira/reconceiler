@@ -13,12 +13,9 @@ def _make_table(col_names: list[str], rows: list[list[object]]) -> Table:
     """Build a Table from column names and row-oriented data."""
     if not col_names:
         return Table(id=TableId("T1"), columns=())
-    num_cols = len(col_names)
     columns: list[Column] = []
     for ci, name in enumerate(col_names):
-        cells = tuple(
-            Cell(CellPosition(ri, ci), rows[ri][ci]) for ri in range(len(rows))
-        )
+        cells = tuple(Cell(CellPosition(ri, ci), rows[ri][ci]) for ri in range(len(rows)))
         columns.append(Column(id=ColumnId(name), cells=cells))
     return Table(id=TableId("T1"), columns=tuple(columns))
 
