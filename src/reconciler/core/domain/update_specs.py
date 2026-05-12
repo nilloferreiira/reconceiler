@@ -56,3 +56,6 @@ class AIUpdateSpec:
     table_id: TableId
     column: str
     prompt: str
+
+
+UpdateSpec = SetUpdateSpec | TemplateUpdateSpec | LookupUpdateSpec | AIUpdateSpec

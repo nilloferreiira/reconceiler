@@ -25,6 +25,7 @@ Células armazenadas como parquet com colunas `row: int32`, `col: int32`, `value
 
 ## API pública
 - `FileSessionStore` (implementa `SessionStore`)
+  - `get_metadata() -> dict[str, Any]` — retorna o conteúdo bruto do `session.json` como dicionário
 - `SessionNotFoundError` — levantado quando `.reconciler/session.json` não existe
 - `compute_file_hash(path: Path) -> FileHash` (PR 8)
 

@@ -7,7 +7,9 @@ Definir as entidades, value objects, erros e protocolos que formam a linguagem u
 - `entities.py` — `Workbook`, `Sheet`, `Table`, `Column`, `Cell` (dataclasses imutáveis).
 - `value_objects.py` — `TableId`, `ColumnId`, `CellPosition`, `FileHash`.
 - `issues.py` — `Issue`, `IssueSeverity`, `IssueType`.
-- `protocols.py` — `WorkbookReader`, `WorkbookWriter`, `SessionStore`, `TableParser`, `Validator`, `AutoFixer`.
+- `protocols.py` — `WorkbookReader`, `WorkbookWriter`, `SessionStore`, `TableParser`, `Validator`, `AutoFixer`, `Updater`.
+- `update_specs.py` — `SetUpdateSpec`, `TemplateUpdateSpec`, `LookupUpdateSpec`, `AIUpdateSpec`, `UpdateSpec`.
+- `describe_types.py` — `ColumnInfo`, `TableInfo`, `SessionInfo`, `DescribeResult`.
 
 ## Não-responsabilidades
 - Implementações concretas → `core/{excel,session,validators,...}`.
@@ -17,7 +19,9 @@ Definir as entidades, value objects, erros e protocolos que formam a linguagem u
 - `entities.py`: `Workbook`, `Sheet`, `Table`, `Column`, `Cell`
 - `value_objects.py`: `TableId`, `ColumnId`, `CellPosition`, `FileHash`
 - `issues.py`: `Issue`, `IssueSeverity`, `IssueType`
-- `protocols.py`: `WorkbookReader`, `WorkbookWriter`, `SessionStore`, `TableParser`, `Validator`, `AutoFixer`, `FixChange`
+- `protocols.py`: `WorkbookReader`, `WorkbookWriter`, `SessionStore`, `TableParser`, `Validator`, `AutoFixer`, `Updater`, `FixChange`
+- `update_specs.py`: `SetUpdateSpec`, `TemplateUpdateSpec`, `LookupUpdateSpec`, `AIUpdateSpec`, `UpdateSpec`
+- `describe_types.py`: `ColumnInfo`, `TableInfo`, `SessionInfo`, `DescribeResult`
 
 ## Padrões
 - Zero dependências externas — apenas stdlib e `typing`.

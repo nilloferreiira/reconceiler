@@ -6,6 +6,7 @@ from typing import Any, Protocol, runtime_checkable
 
 from reconciler.core.domain.entities import Sheet, Table, Workbook
 from reconciler.core.domain.issues import Issue
+from reconciler.core.domain.update_specs import UpdateSpec
 from reconciler.core.domain.value_objects import FileHash, TableId
 
 
@@ -64,4 +65,4 @@ class AutoFixer(Protocol):
 
 @runtime_checkable
 class Updater(Protocol):
-    def apply(self, table: Table, spec: Any) -> tuple[Table, list[FixChange]]: ...
+    def apply(self, table: Table, spec: UpdateSpec) -> tuple[Table, list[FixChange]]: ...

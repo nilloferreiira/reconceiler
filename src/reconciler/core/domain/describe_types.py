@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Literal
 
 from reconciler.core.domain.value_objects import TableId
 
@@ -44,4 +44,4 @@ class DescribeResult:
 
     tables: tuple[TableInfo, ...]
     session: SessionInfo
-    status: str
+    status: Literal["fresh", "stale"]
