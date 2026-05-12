@@ -254,7 +254,29 @@ class TestLookupUpdater:
         assert source.columns[1].cells[0].value == original_label
 
     # ------------------------------------------------------------------
-    # 5. Missing match_on column in lookup raises ValueError
+    # 5. Missing target column in source table raises ValueError
+    # ------------------------------------------------------------------
+
+    def test_missing_target_column_in_source_raises_value_error(self) -> None:
+        """If spec.column is absent from the source table, raise ValueError."""
+        source = _make_table("T1", ["id", "val"], [["k1", "x"]])
+        reader, parser, _ = _make_reader_and_parser(
+            ["id", "replacement"],
+            [["k1", "y"]],
+        )
+        spec = LookupUpdateSpec(
+            table_id=TableId("T1"),
+            column="nonexistent_col",  # ← absent in source table
+            lookup_file=Path("lookup.xlsx"),
+            match_on="id",
+            take_value="replacement",
+        )
+        updater = LookupUpdater(reader=reader, parser=parser)
+        with pytest.raises(ValueError, match="nonexistent_col"):
+            updater.apply(source, spec)
+
+    # ------------------------------------------------------------------
+    # 7. Missing match_on column in lookup raises ValueError
     # ------------------------------------------------------------------
 
     def test_missing_match_on_column_in_lookup_raises_value_error(self) -> None:
@@ -276,7 +298,7 @@ class TestLookupUpdater:
             updater.apply(source, spec)
 
     # ------------------------------------------------------------------
-    # 6. Missing take_value column in lookup raises ValueError
+    # 8. Missing take_value column in lookup raises ValueError
     # ------------------------------------------------------------------
 
     def test_missing_take_value_column_in_lookup_raises_value_error(self) -> None:
@@ -298,7 +320,7 @@ class TestLookupUpdater:
             updater.apply(source, spec)
 
     # ------------------------------------------------------------------
-    # 7. reader.read called with spec.lookup_file path
+    # 9. reader.read called with spec.lookup_file path
     # ------------------------------------------------------------------
 
     def test_reader_called_with_lookup_file_path(self) -> None:
@@ -321,7 +343,7 @@ class TestLookupUpdater:
         reader.read.assert_called_once_with(lookup_path)
 
     # ------------------------------------------------------------------
-    # 8. No change emitted when looked-up value equals current value
+    # 10. No change emitted when looked-up value equals current value
     # ------------------------------------------------------------------
 
     def test_no_change_when_values_already_match(self) -> None:

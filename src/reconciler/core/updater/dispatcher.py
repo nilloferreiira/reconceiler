@@ -9,6 +9,7 @@ from reconciler.core.domain.update_specs import (
     TemplateUpdateSpec,
     UpdateSpec,
 )
+from reconciler.core.updater.lookup import LookupUpdater
 from reconciler.core.updater.set_value import SetValueUpdater
 from reconciler.core.updater.template import TemplateUpdater
 
@@ -31,8 +32,11 @@ class UpdaterDispatcher:
     ) -> None:
         self._set_updater = SetValueUpdater()
         self._template_updater = TemplateUpdater()
-        self._reader = reader
-        self._parser = parser
+        self._lookup_updater: LookupUpdater | None = (
+            LookupUpdater(reader=reader, parser=parser)
+            if reader is not None and parser is not None
+            else None
+        )
 
     def dispatch(self, table: Table, spec: UpdateSpec) -> tuple[Table, list[FixChange]]:
         if isinstance(spec, SetUpdateSpec):
@@ -40,15 +44,12 @@ class UpdaterDispatcher:
         if isinstance(spec, TemplateUpdateSpec):
             return self._template_updater.apply(table, spec)
         if isinstance(spec, LookupUpdateSpec):
-            if self._reader is None or self._parser is None:
+            if self._lookup_updater is None:
                 raise ValueError(
                     "UpdaterDispatcher requires a reader and parser to dispatch "
                     "LookupUpdateSpec. Pass them via UpdaterDispatcher(reader=..., parser=...)."
                 )
-            from reconciler.core.updater.lookup import LookupUpdater
-
-            lookup_updater = LookupUpdater(reader=self._reader, parser=self._parser)
-            return lookup_updater.apply(table, spec)
+            return self._lookup_updater.apply(table, spec)
         if isinstance(spec, AIUpdateSpec):
             raise NotImplementedError("AIUpdater is not yet implemented. It will be added in PR-7.")
         raise TypeError(f"Unsupported UpdateSpec type: {type(spec)}")

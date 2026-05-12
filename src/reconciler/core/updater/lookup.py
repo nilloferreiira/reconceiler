@@ -31,6 +31,13 @@ class LookupUpdater:
         if not isinstance(spec, LookupUpdateSpec):
             raise TypeError(f"LookupUpdater requires LookupUpdateSpec, got {type(spec)}")
 
+        col_names = {col.id.value for col in table.columns}
+        if spec.column not in col_names:
+            raise ValueError(
+                f"Column '{spec.column}' not found in table '{table.id.value}'. "
+                f"Available columns: {sorted(col_names)}"
+            )
+
         # ------------------------------------------------------------------
         # 1. Load & parse the lookup workbook
         # ------------------------------------------------------------------
